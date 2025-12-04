@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="p-3">
+    <div class="container">
+        <div class="row mt-3">
+            <div class="col-md-6 mx-auto mb-3">
+                <div>
+                    <h2>{{ movie.name }}</h2>   
+                    <span class="badge badge-pill badge-dark">Dark</span>
+                </div>
+                
+                <hr />
+                <p><b>Description:</b> {{movie.description }}</p>
+                <p><b>Price:</b> ${{movie.price }}</p>
+                <div class="card-text mb-2">
+                    <form action="{% url 'cart.add' id=movie.id %}" method="post">
+                        <div class="row">
+                            {% csrf_token %}
+                            <div class="col-auto">
+                                <div class="input-group col-auto">
+                                    <div class="input-group-text rounded-0">
+                                        Quantity
+                                    </div>
+                                    <input type="number" min="1" max="10" class="form-control quantity-input rounded-0"
+                                        name="quantity" value="1">
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn bg-dark text-white rounded-0" type="submit">Add to cart</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+                <h2>Reviews</h2>
+                <hr />
+                <ul class="list-group rounded-0">
+                    {% for review in reviews %}
+                    <li class="list-group-item pb-3 pt-3">
+                        <h5 class="card-title">
+                            Review by {{ review.user.username }}
+                        </h5>
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            {{ review.date }}
+                        </h6>
+                        <p class="card-text">{{ review.comment }}</p>
+                        {% if user.is_authenticated and user == review.user %}
+                        <a href='{% url "movies.edit_review" id=movie.id review_id=review.id %}'
+                            class="btn btn-primary rounded-0">Edit</a>
+                        <a href='{% url "movies.delete_review" id=movie.id review_id=review.id %}'
+                            class="btn btn-danger rounded-0">Delete</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                {% if user.is_authenticated %}
+                <div class="mt-4">
+                    <div class="row justify-content-center">
+                        <div class="col-12">
+                            <div class="card shadow p-3 mb-4 rounded-0">
+                                <div class="card-body">
+                                    <b class="text-start">Create a review
+                                    </b><br /><br />
+                                    <form method="POST" action="{% url 'movies.create_review' id=movie.id %}">
+                                        {% csrf_token %}
+                                        <p>
+                                            <label for="comment">Comment:</label>
+                                            <textarea name="comment" required class="form-control rounded-0"
+                                                id="comment"></textarea>
+                                        </p>
+                                        <button type="submit" class="btn bg-dark text-white rounded-0"> Add Review
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            <div class="col-md-6 mx-auto mb-3 text-center">
+                <img src="{{movie.image.url}}" class="rounded-0" />
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Movies Store | {{ franchise.name }} {% endblock title %}
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Banner -->
+    <div class="franchise-banner mb-4">
+        <img src="{{ franchise.logo.url }}" class="img-fluid rounded-4 shadow">
+    </div>
+
+    <!-- Logo + Title -->
+    <div class="d-flex align-items-center mb-4">
+        <img src="{{ franchise.logo.url }}" width="70" class="me-3">
+        <h1 class="display-5 fw-bold">{{ franchise.name }}</h1>
+    </div>
+
+    <p class="lead">{{ franchise.description }}</p>
+
+    <hr>
+
+    <h3 class="mt-4 mb-3">Timeline</h3>
+
+    <!-- Timeline Section -->
+    {% comment %} {% include "components/timeline.html" %} {% endcomment %}
+
+</div>
+
+{% endblock content %}

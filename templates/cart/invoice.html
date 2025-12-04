@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Store | Invoice </title>
+
+    <style>
+        body {
+            font-family: Helvetica, sans-serif;
+        }
+
+        .invoice-box {
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Invoice header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+            <img src="{% static 'img/logo.png' %}" width="120">
+        </div>
+
+        <div style="text-align: right; font-size: 14px;">
+            <strong>Movies Store</strong><br>
+            Mumbai, India<br>
+            prashikdewtale69@gmail.com
+        </div>
+    </div>
+
+    <!-- Invoice Body -->
+    <div class="invoice-box">
+        <h2>Movie Order Invoice</h2>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 10px;">
+            <div>
+                <strong>Invoice ID:</strong> {{ order.id }}
+            </div>
+            <div>
+                <strong>Date:</strong> {{ order.date }}
+            </div>
+        </div>
+        
+        
+
+        <hr>
+
+        <table>
+            <tr>
+                <td><b>Movie:</b></td>
+                <td>Movie name</td>
+            </tr>
+            <tr>
+                <td><b>Price:</b></td>
+                <td>Movie Price</td>
+            </tr>
+            <tr>
+                <td><b>Quantity:</b></td>
+                <td>Quantity</td>
+            </tr>
+            <tr>
+                <td><b>Total Amount:</b></td>
+                <td><b>Amount</b></td>
+            </tr>
+        </table>
+
+        <hr>
+        <p>Thank you for your purchase!</p>
+    </div>
+
+</body>
+
+</html>

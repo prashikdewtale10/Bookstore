@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}
+Movies Store | Login
+{% endblock title %}
+
+{% block content %}
+<div class="p-3 mt-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow p-3 mb-4 rounded">
+                    <div class="card-body">
+                        <h2>Login</h2>
+                        <hr />
+                        {% if error %}
+                        <div class="alert alert-danger p-2" role="alert">
+                            {{error}}
+                        </div>
+                        {% endif %}
+                        <form method="post">
+                            {% csrf_token %}
+                            <p>
+                                <label for="username">Username</label>
+                                <input id="username" type="text" name="username" required autocomplete="username"
+                                    class="form-control">
+                            </p>
+                            <p>
+                                <label for="password">Password</label>
+                                <input id="password" type="password" name="password" required
+                                    autocomplete="current-password" class="form-control">
+                            </p>
+
+                                <button type="submit" class="btn bg-dark text-white rounded-0">Login
+                                </button>
+                      
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

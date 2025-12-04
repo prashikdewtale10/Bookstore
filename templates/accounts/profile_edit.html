@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Movies Store | Profile
+{% endblock title %}
+
+{% block content %}
+<div class="p-3 mt-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow p-3 mb-4 rounded">
+                    <div class="card-body">
+                        <h2>{{user.first_name}} {{user.last_name}}</h2>
+                        <hr />
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <!-- Profile Picture -->
+                            <div class="profile-header">
+                                {% if user.profile.image.url %}
+                                    <img src="{{ user.profile.image.url }}" alt="user.username" class="avatar-preview">
+                                {% else %}
+                                    <img src="/stattic/defautl.png" alt="Default user image" class="avatar-preview">
+                                {% endif %}
+
+                            </div> 
+
+                            <!-- Upload profile  -->
+                              <p>
+                               <div class="input-group">
+                                    <input type="file" name="image" class="form-control" id="fileInput">
+                                    <label class="input-group-text bg-primary text-white" for="fileInput">Upload</label>
+                                </div>
+                                </p>
+
+                            <!-- Username -->
+                             <p>
+                                <label for="username">Username</label>
+                                <input id="username" type="text" name="username" value="{{ user.username }}" class="form-control" disabled>
+                            </p>
+
+                            <!-- Email -->
+                            <p>
+                                <label for="email">Email</label>
+                                <input id="email" type="text" name="email" value="{{ user.email }}" class="form-control" disabled>
+                            </p>
+
+                            <!-- Phone -->
+                            <p>
+                                <label for="phone">Phone</label>
+                                <input id="phone" type="text" name="phone" value="{{ user.profile.phone }}" class="form-control">
+                            </p>
+
+                            <!-- Bio -->
+                            <p>
+                                <label for="bio">Bio</label>
+                                <input id="bio" type="text" name="bio" value="{{ user.profile.bio }}" class="form-control">
+                            </p>
+
+
+                            <button type="submit" class="btn bg-dark text-white rounded-0">Save Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
